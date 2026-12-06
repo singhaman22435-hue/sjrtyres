@@ -447,14 +447,33 @@ app.delete('/api/leads/:id', requireAuth, async (c) => {
   }
 });
 
+async function safeEqual(a, b) {
+  const enc = new TextEncoder();
+  const [ha, hb] = await Promise.all([
+    crypto.subtle.digest('SHA-256', enc.encode(String(a))),
+    crypto.subtle.digest('SHA-256', enc.encode(String(b))),
+  ]);
+  const va = new Uint8Array(ha);
+  const vb = new Uint8Array(hb);
+  let diff = 0;
+  for (let i = 0; i < va.length; i++) diff |= va[i] ^ vb[i];
+  return diff === 0;
+}
+
 // --- Admin API ---
 app.post('/api/admin/login', async (c) => {
   try {
     const data = await c.req.json();
     const expectedUser = c.env.ADMIN_USERNAME || 'admin';
-    const expectedPass = c.env.ADMIN_PASSWORD || 'admin';
+    const expectedPass = c.env.ADMIN_PASSWORD;
+    if (!expectedPass) {
+      return c.json({ error: 'ADMIN_PASSWORD secret is not configured' }, 500);
+    }
 
-    if (data?.username === expectedUser && data?.password === expectedPass) {
+    const userMatch = typeof data?.username === 'string' && await safeEqual(data.username, expectedUser);
+    const passMatch = typeof data?.password === 'string' && await safeEqual(data.password, expectedPass);
+
+    if (userMatch && passMatch) {
       const token = await new SignJWT({ user: expectedUser })
         .setProtectedHeader({ alg: 'HS256' })
         .setIssuedAt()

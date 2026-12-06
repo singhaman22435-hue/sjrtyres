@@ -501,8 +501,9 @@ def delete_lead(lead_id):
         conn.close()
 
 # --- Admin API ---
-# In production, admin users should be in the DB. This is a secure mock fallback.
-ADMIN_HASH = generate_password_hash('admin')
+ADMIN_USERNAME = os.getenv('ADMIN_USERNAME', 'admin')
+ADMIN_PASSWORD = os.getenv('ADMIN_PASSWORD')
+ADMIN_HASH = generate_password_hash(ADMIN_PASSWORD) if ADMIN_PASSWORD else None
 
 def log_action(user_id, action, details):
     conn = get_db_connection()
@@ -519,11 +520,13 @@ def log_action(user_id, action, details):
 @app.route('/api/admin/login', methods=['POST'])
 @limiter.limit("5 per minute") # Prevent brute force attacks
 def admin_login():
+    if not ADMIN_HASH:
+        return jsonify({"error": "ADMIN_PASSWORD environment variable is not configured"}), 500
     data = request.json
     username = data.get('username')
     password = data.get('password')
     
-    if username == "admin" and check_password_hash(ADMIN_HASH, password):
+    if username == ADMIN_USERNAME and check_password_hash(ADMIN_HASH, password):
         token = jwt.encode({
             'user': username,
             'exp': datetime.datetime.utcnow() + datetime.timedelta(hours=24)

@@ -30,7 +30,7 @@ export default function AdminLogin() {
       } else if (err.response.status === 429) {
         setError('Too many attempts. 1 minute wait karke try karein.');
       } else if (err.response.status === 401) {
-        setError('Invalid User ID or Password. (Hint: use admin / admin)');
+        setError('Invalid User ID or Password.');
       } else {
         const errData = err.response.data?.error;
         let msg = 'Login failed. Please try again.';
