@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { DragDropContext, Droppable, Draggable } from '@hello-pangea/dnd';
 import { Users, Mail, Phone, Clock, Trash2 } from 'lucide-react';
+import { API_URL } from '../../apiConfig';
 
 const COLUMNS = ['Pending', 'Quoted', 'Negotiating', 'Closed', 'Shipped'];
 
@@ -16,7 +17,6 @@ export default function AdminLeads() {
   const fetchLeads = async () => {
     try {
       const token = localStorage.getItem('adminToken');
-      const API_URL = import.meta.env.PROD ? '' : 'http://localhost:5005';
       const response = await axios.get(`${API_URL}/api/leads`, {
         headers: { Authorization: `Bearer ${token}` }
       });
@@ -31,7 +31,6 @@ export default function AdminLeads() {
   const updateLeadStatus = async (leadId, newStatus) => {
     try {
       const token = localStorage.getItem('adminToken');
-      const API_URL = import.meta.env.PROD ? '' : 'http://localhost:5005';
       await axios.put(`${API_URL}/api/leads/${leadId}`, { status: newStatus }, {
         headers: { Authorization: `Bearer ${token}` }
       });
@@ -46,7 +45,6 @@ export default function AdminLeads() {
     setLeads(leads.filter(l => l._id !== leadId));
     try {
       const token = localStorage.getItem('adminToken');
-      const API_URL = import.meta.env.PROD ? '' : 'http://localhost:5005';
       await axios.delete(`${API_URL}/api/leads/${leadId}`, {
         headers: { Authorization: `Bearer ${token}` }
       });

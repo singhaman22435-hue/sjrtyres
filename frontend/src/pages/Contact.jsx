@@ -2,6 +2,7 @@ import { useState } from 'react';
 import axios from 'axios';
 import { MapPin, Phone, Mail, Send, MessageSquare, CheckCircle } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { API_URL } from '../apiConfig';
 
 const inputClass = "w-full bg-white/[0.04] border border-white/10 rounded-2xl px-5 py-4 text-white text-sm placeholder-white/20 focus:outline-none focus:border-brand focus:bg-white/[0.07] transition-all";
 const labelClass = "block text-xs font-bold tracking-[0.2em] uppercase text-white/40 mb-2";
@@ -16,7 +17,6 @@ export default function Contact() {
     e.preventDefault();
     setStatus('submitting');
     try {
-      const API_URL = import.meta.env.PROD ? '' : 'http://localhost:5005';
       await axios.post(`${API_URL}/api/contact`, formData);
       setStatus('success');
       setFormData({ name: '', email: '', phone: '', vehicleType: 'General', message: '' });

@@ -3,6 +3,7 @@ import axios from 'axios';
 import { Users, Package, TrendingUp, RefreshCw, Activity } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
+import { API_URL } from '../../apiConfig';
 
 const COLORS = ['#ef4444', '#70d6c5', '#3b82f6', '#a855f7', '#f59e0b'];
 
@@ -14,7 +15,6 @@ export default function Dashboard() {
     setLoading(true);
     try {
       const token = localStorage.getItem('adminToken');
-      const API_URL = import.meta.env.PROD ? '' : 'http://localhost:5005';
       const response = await axios.get(`${API_URL}/api/admin/analytics`, {
         headers: { Authorization: `Bearer ${token}` },
         timeout: 4000 // 4 second timeout so it fails fast if backend hangs

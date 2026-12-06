@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { FileText, Save, Check } from 'lucide-react';
+import { API_URL } from '../../apiConfig';
 
 export default function AdminCMS() {
   const [content, setContent] = useState({
@@ -19,7 +20,6 @@ export default function AdminCMS() {
   const fetchContent = async () => {
     try {
       const token = localStorage.getItem('adminToken');
-      const API_URL = import.meta.env.PROD ? '' : 'http://localhost:5005';
       const response = await axios.get(`${API_URL}/api/admin/cms`, {
         headers: { Authorization: `Bearer ${token}` }
       });
@@ -41,7 +41,6 @@ export default function AdminCMS() {
     setSaving(true);
     try {
       const token = localStorage.getItem('adminToken');
-      const API_URL = import.meta.env.PROD ? '' : 'http://localhost:5005';
       await axios.post(`${API_URL}/api/admin/cms`, content, {
         headers: { Authorization: `Bearer ${token}` }
       });

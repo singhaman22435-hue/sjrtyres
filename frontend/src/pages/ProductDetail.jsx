@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, CheckCircle } from 'lucide-react';
 import { products as localProducts } from '../productsData';
+import { API_URL } from '../apiConfig';
 
 // ─── Image Gallery with 3D tilt ──────────────────────────────────────────────
 function ImageGallery({ product, activeImageIndex, setActiveImageIndex }) {
@@ -72,7 +73,6 @@ export default function ProductDetail() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    const API_URL = import.meta.env.PROD ? '' : 'http://localhost:5005';
     fetch(`${API_URL}/api/products`)
       .then(res => {
         if (!res.ok) throw new Error('API Error');

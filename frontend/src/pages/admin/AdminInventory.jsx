@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Box, AlertTriangle, Search, Save } from 'lucide-react';
 import { products as localProducts } from '../../productsData';
+import { API_URL } from '../../apiConfig';
 
 export default function AdminInventory() {
   const [products, setProducts] = useState([]);
@@ -15,7 +16,6 @@ export default function AdminInventory() {
 
   const fetchInventory = async () => {
     try {
-      const API_URL = import.meta.env.PROD ? '' : 'http://localhost:5005';
       const response = await axios.get(`${API_URL}/api/products`, { timeout: 4000 });
       if (response.data && response.data.length > 0) {
         setProducts(response.data);
@@ -34,7 +34,6 @@ export default function AdminInventory() {
     setSaving(id);
     try {
       const token = localStorage.getItem('adminToken');
-      const API_URL = import.meta.env.PROD ? '' : 'http://localhost:5005';
       await axios.put(`${API_URL}/api/admin/inventory/${id}`, 
         { stockCount: parseInt(stockCount), lowStockThreshold: parseInt(lowStockThreshold) },
         { headers: { Authorization: `Bearer ${token}` } }

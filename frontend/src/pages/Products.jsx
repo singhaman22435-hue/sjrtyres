@@ -3,6 +3,7 @@ import { ChevronDown, ChevronUp, FilterX, ArrowRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link, useLocation } from 'react-router-dom';
 import { products as localProducts } from '../productsData';
+import { API_URL } from '../apiConfig';
 
 // ─── Skeleton + lazy image loader ────────────────────────────────────────────
 function ImageWithSkeleton({ src, alt, className }) {
@@ -98,7 +99,6 @@ export default function Products() {
   }, [location.search]);
 
   useEffect(() => {
-    const API_URL = import.meta.env.PROD ? '' : 'http://localhost:5005';
     fetch(`${API_URL}/api/products`)
       .then(res => {
         if (!res.ok) throw new Error('API Error');

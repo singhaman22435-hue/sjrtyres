@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { Lock, User, Shield } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { API_URL } from '../../apiConfig';
 
 export default function AdminLogin() {
   const [username, setUsername] = useState('');
@@ -16,7 +17,6 @@ export default function AdminLogin() {
     setLoading(true);
     setError('');
     try {
-      const API_URL = import.meta.env.PROD ? '' : 'http://localhost:5005';
       const res = await axios.post(`${API_URL}/api/admin/login`, { username: username.trim(), password });
       if (res.data.token) {
         localStorage.setItem('adminToken', res.data.token);
