@@ -305,6 +305,8 @@ export default function Home() {
               <img
                 src={slide.image}
                 alt={slide.model}
+                fetchPriority="high"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
               {/* Dramatic color overlay matching slide accent */}
@@ -497,6 +499,8 @@ export default function Home() {
                 </div>
                 <div className="relative h-56 overflow-hidden bg-white flex items-center justify-center p-6">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={product.image}
                     alt={product.name}
                     className="max-h-full max-w-full object-contain group-hover:scale-108 transition-transform duration-700"
@@ -637,6 +641,8 @@ export default function Home() {
               />
               <div className="relative rounded-3xl overflow-hidden border border-white/10 shadow-[0_0_80px_rgba(0,0,0,0.8)]" style={{ width: 320, height: 320 }}>
                 <img
+                  loading="lazy"
+                  decoding="async"
                   src="/tyre images/New folder (2)/317 SMP TT/4K0A4231.webp"
                   alt="SJR Tyre Cross Section"
                   className="w-full h-full object-cover"
@@ -753,6 +759,8 @@ export default function Home() {
                 {/* Top-left */}
                 <div className="relative rounded-2xl overflow-hidden group">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src="/tyre images/New folder (2)/900.16 B SL 91/4K0A4431.webp"
                     alt="SJR Truck Tyre"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
@@ -765,6 +773,8 @@ export default function Home() {
                 {/* Top-right */}
                 <div className="relative rounded-2xl overflow-hidden group">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src="/tyre images/New folder (2)/75016 BALWAAN PLUS/4K0A4435.webp"
                     alt="SJR Tractor Tyre"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
@@ -777,6 +787,8 @@ export default function Home() {
                 {/* Bottom-left */}
                 <div className="relative rounded-2xl overflow-hidden group">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src="/tyre images/IS 2441....a.webp"
                     alt="SJR Two Wheeler Tyre"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
@@ -1058,6 +1070,8 @@ export default function Home() {
         {/* Background */}
         <div className="absolute inset-0 z-0">
           <img
+            loading="lazy"
+            decoding="async"
             src="/tyre images/New folder (2)/900.16 B SL 91/4K0A4431.webp"
             alt="CTA background"
             className="w-full h-full object-contain opacity-10"

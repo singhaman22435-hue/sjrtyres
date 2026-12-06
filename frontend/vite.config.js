@@ -20,38 +20,6 @@ export default defineConfig({
     
     rollupOptions: {
       output: {
-        // Smart chunk splitting - keeps initial JS load under 200KB
-        manualChunks(id) {
-          if (id.includes('node_modules')) {
-            // React core — needed immediately (ship together)
-            if (id.includes('react-dom') || id.includes('react/') || id.includes('react-router')) {
-              return 'vendor-react';
-            }
-            // Three.js ecosystem — very heavy, lazy loaded via Suspense
-            if (id.includes('three') || id.includes('@react-three')) {
-              return 'vendor-three';
-            }
-            // Framer Motion — separate, deferred
-            if (id.includes('framer-motion')) {
-              return 'vendor-motion';
-            }
-            // Charts — admin only, very large
-            if (id.includes('recharts') || id.includes('d3-')) {
-              return 'vendor-charts';
-            }
-            // Icons — small but shared
-            if (id.includes('lucide-react')) {
-              return 'vendor-icons';
-            }
-            // Swiper — lazy loaded for carousel
-            if (id.includes('swiper')) {
-              return 'vendor-swiper';
-            }
-            // Everything else
-            return 'vendor';
-          }
-        },
-        
         // Consistent file naming for better CDN caching
         chunkFileNames: 'assets/[name]-[hash].js',
         entryFileNames: 'assets/[name]-[hash].js',

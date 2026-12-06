@@ -4,10 +4,7 @@ import ScrollToTop from './components/ScrollToTop';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ProtectedRoute from './components/ProtectedRoute';
-import ServerWakeup from './components/ServerWakeup';
 import ErrorBoundary from './components/ErrorBoundary';
-// Immediately wake up Render.com backend on first bundle load
-import './useBackendWarmup';
 
 // Lazy loading all pages for performance
 const Home = lazy(() => import('./pages/Home'));
@@ -44,8 +41,6 @@ function AppContent() {
     <>
       {/* CSS-only scroll progress bar */}
       {!isAdmin && <div className="scroll-progress" />}
-      {/* Backend cold-start notification */}
-      <ServerWakeup />
       <ScrollToTop />
       <div className="flex flex-col min-h-screen bg-[#080808] text-text-primary font-body relative selection:bg-brand selection:text-white">
         {!isAdmin && <Navbar />}

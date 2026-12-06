@@ -84,8 +84,8 @@ export default function Products() {
   const searchParams = new URLSearchParams(location.search);
   const initialCategory = searchParams.get('category');
 
-  const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [products, setProducts] = useState(localProducts);
+  const [loading, setLoading] = useState(false);
   const [selectedCategories, setSelectedCategories] = useState(initialCategory ? [initialCategory] : []);
   const [selectedFitments, setSelectedFitments] = useState([]);
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
