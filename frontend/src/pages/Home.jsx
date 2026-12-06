@@ -410,8 +410,8 @@ export default function Home() {
       {/* ═══ RED MARQUEE STRIP ═══════════════════════════════════════════════ */}
       <div className="w-full bg-brand py-5 overflow-hidden flex whitespace-nowrap border-y border-red-700">
         <div
-          className="flex gap-14 items-center w-max shrink-0 text-white font-black text-sm uppercase tracking-[0.3em] animate-marquee"
-          style={{ animation: 'marquee 600s linear infinite' }}
+          className="flex gap-14 items-center w-max shrink-0 text-white font-black text-sm uppercase tracking-[0.3em] animate-marquee hover:[animation-play-state:paused]"
+          style={{ animation: 'marquee 150s linear infinite' }}
         >
           {Array(4).fill(["TATA MOTORS", "ASHOK LEYLAND", "JOHN DEERE", "EICHER", "MAHINDRA", "ESCORTS", "NEW HOLLAND", "VOLVO"]).flat().map((p, i) => (
             <span key={i} className="flex items-center gap-14">
