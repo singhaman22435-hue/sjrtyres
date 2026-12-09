@@ -126,6 +126,14 @@ export default function Footer() {
       <div className="border-t border-white/5 relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row justify-between items-center gap-4">
           <p className="text-xs text-white/25">© {new Date().getFullYear()} SJR Tyres. Engineered for the Real World.</p>
+          <a
+            href="https://wa.me/918483818827?text=Hi%20Aman%2C%20I%20saw%20your%20work%20on%20sjrtyres.in%20and%20want%20to%20connect."
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs text-white/30 hover:text-green-400 transition-colors"
+          >
+            Developed by <span className="text-white/50 font-medium">Aman Singh</span> (Freelancer)
+          </a>
           <div className="flex items-center gap-6">
             <a href="#" className="text-xs text-white/25 hover:text-brand transition-colors">Privacy Policy</a>
             <span className="w-px h-3 bg-white/10" />
